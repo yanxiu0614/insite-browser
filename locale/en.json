@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Insite Browser",
+    "description": "Browse your intranet and self-hosted apps through a single authenticated web page — same-origin path-mirroring proxy with per-target cookie jars, device views and SSRF hardening.",
+    "detail": "README.md"
+  }
+}

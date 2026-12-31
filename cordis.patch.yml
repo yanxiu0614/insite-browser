@@ -1,0 +1,8 @@
+# Bundle patch for insite-browser: applied automatically when this
+# package is listed in a profile's dsh.profile.bundles. Registers the proxy
+# route on the dsh webServer.
+- insert:
+    - id: preview-proxy
+      name: 'insite-browser'
+      config:
+        basePath: /preview

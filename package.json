@@ -1,0 +1,84 @@
+{
+  "name": "insite-browser",
+  "version": "0.9.0",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.4.0-alpha.1 <0.5.0"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "description": "Browse your intranet and self-hosted apps through a single authenticated web page — same-origin path-mirroring proxy with per-target cookie jars, device views and SSRF hardening. Zero npm dependencies.",
+  "license": "MIT",
+  "homepage": "https://github.com/yanxiu0614/insite-browser#readme",
+  "bugs": {
+    "url": "https://github.com/yanxiu0614/insite-browser/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yanxiu0614/insite-browser.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "dsh",
+    "deepseek",
+    "cordis",
+    "proxy",
+    "web-proxy",
+    "reverse-proxy",
+    "http-proxy",
+    "self-hosted",
+    "intranet",
+    "browser",
+    "same-origin",
+    "ssrf",
+    "zero-dependencies",
+    "homelab",
+    "nodejs"
+  ],
+  "icon": "icon.svg",
+  "scripts": {
+    "test": "node test/proxy.test.js"
+  },
+  "files": [
+    "bin/",
+    "index.js",
+    "core/",
+    "ui/",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/",
+    "docs/screenshots/",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "bin": {
+    "insite-browser": "bin/serve.mjs"
+  }
+}

@@ -1,0 +1,22 @@
+# Dependencies, logs and OS artifacts
+node_modules/
+coverage/
+.nyc_output/
+*.log
+.DS_Store
+
+# Local design scratch and host-app screenshots (never publish)
+*.miora
+docs/ui-*.png
+
+# Local environment, secrets and certificates (never publish)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+.dsh/
+secrets/

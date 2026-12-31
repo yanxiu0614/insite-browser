@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Insite 浏览器",
+    "description": "在一个带认证的网页里访问内网与自托管应用：同源路径镜像反代，按目标隔离 Cookie 会话，桌面/手机视图，SSRF 地址加固。",
+    "detail": "README.zh-CN.md"
+  }
+}

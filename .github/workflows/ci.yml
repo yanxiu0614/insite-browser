@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repository hygiene (no local/secret-like files tracked)
+        run: |
+          bad="$(git ls-files | grep -E '(^|/)(\.env(\..*)?|.*\.(pem|key|p12|pfx|miora|keystore))$|^docs/ui-.*\.png$' || true)"
+          if [ -n "$bad" ]; then
+            echo "::error::Tracked local/secret-like files:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "repository hygiene ok"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax check all modules
+        run: |
+          node --check index.js
+          node --check client.js
+          for f in core/*.js; do node --check "$f"; done
+          for f in ui/*.js; do node --check "$f"; done
+      - name: Plugin metadata smoke (icon/locale/manifest)
+        run: |
+          node -e "
+          const fs = require('fs')
+          const m = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          const fail = (msg) => { console.error('SMOKE FAIL: ' + msg); process.exit(1) }
+          if (!m.dsh?.bundle?.patch || !fs.existsSync(m.dsh.bundle.patch)) fail('dsh.bundle.patch')
+          if (!m.dsh?.client || m.dsh.client.platform !== 'web') fail('dsh.client')
+          if (m.icon !== 'icon.svg' || !fs.existsSync('icon.svg')) fail('icon')
+          if (fs.statSync('icon.svg').size > 256 * 1024) fail('icon size > 256KiB')
+          for (const lang of ['en', 'zh']) {
+            const meta = JSON.parse(fs.readFileSync('locale/' + lang + '.json', 'utf8')).meta
+            if (!meta?.title || !meta?.description) fail('locale/' + lang + '.json meta')
+          }
+          if (!m.exports?.['./locale/*.json']) fail('exports locale')
+          if (!m.exports?.['./icon']) fail('exports icon')
+          console.log('metadata smoke ok')
+          "
+      - name: Run test suite
+        run: node test/proxy.test.js
